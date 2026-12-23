@@ -1,0 +1,352 @@
+{
+  "name": "Quotation Approval",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "quotation-approval",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -368,
+        0
+      ],
+      "id": "d84259eb-796c-4d6f-887e-83de69d129cb",
+      "name": "Webhook",
+      "webhookId": "475d9023-24ae-464b-8b59-3f7d38f972ae"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "ed75244c-10f0-409e-8da6-dfb9b895e550",
+              "leftValue": "={{ $json.data.approved }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        256,
+        0
+      ],
+      "id": "edd60e95-dc09-40fe-bb9f-e9bd0c831b05",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "folderId": "YOUR_DRIVE_FOLDER_ID",
+        "title": "=Báo giá - {{ $('Webhook').item.json.body.client }} - {{ $now.toFormat('dd-MM-yyyy') }}"
+      },
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        464,
+        -96
+      ],
+      "id": "44855ac8-45d3-4f5b-b967-8134b290c3be",
+      "name": "Create a document",
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "REPLACE_ME",
+          "name": "Google Docs account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentURL": "={{ $json.id }}",
+        "actionsUi": {
+          "actionFields": [
+            {
+              "action": "insert",
+              "text": "={{ $('Webhook').item.json.body.quotation }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        672,
+        -96
+      ],
+      "id": "963ccfc9-d978-47ba-93f9-f0ef7a020b25",
+      "name": "Update a document",
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "REPLACE_ME",
+          "name": "Google Docs account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
+        "text": "=✅ Báo giá đã được duyệt: {{ $('Webhook').item.json.body.client }} \nFile báo giá: https://docs.google.com/document/d/{{ $('Create a document').item.json.id }}/edit",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        880,
+        -96
+      ],
+      "id": "b0dfefa2-d49e-43d8-9c5f-744e828fce1a",
+      "name": "Send approved message",
+      "webhookId": "98b777b0-95f4-4077-9cff-cd5b6fea955f",
+      "credentials": {
+        "telegramApi": {
+          "id": "REPLACE_ME",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
+        "text": "=❌ Báo giá đã bị từ chối: {{ $('Webhook').item.json.body.client }}",
+        "additionalFields": {
+          "parse_mode": "HTML",
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        464,
+        96
+      ],
+      "id": "3d7a280d-9175-423c-8f50-11030d5a1cc1",
+      "name": "Send a text message",
+      "webhookId": "a59e43c4-8f7c-4db3-8241-44d163be0c5d",
+      "credentials": {
+        "telegramApi": {
+          "id": "REPLACE_ME",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "sendTo": "YOUR_EMAIL@example.com",
+        "subject": "=[Cần duyệt] Báo giá - {{ $json.body.client }}",
+        "message": "=BÁO GIÁ CẦN DUYỆT\nKhách hàng: {{ $json.body.client }}\n\n{{ $json.body.quotation }}",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double"
+          }
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -160,
+        0
+      ],
+      "id": "45e7db18-56c6-4703-b7c0-c915de10fb8e",
+      "name": "Send message and wait for response",
+      "webhookId": "e64f270b-7dac-466e-8ac4-72eb9a835548",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "REPLACE_ME",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "tableId": "usage_log",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "user_name",
+              "fieldValue": "account_demo"
+            },
+            {
+              "fieldId": "request_type",
+              "fieldValue": "quotation"
+            },
+            {
+              "fieldId": "question",
+              "fieldValue": "={{ $('Webhook').item.json.body.client }}"
+            },
+            {
+              "fieldId": "approved",
+              "fieldValue": "true"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1088,
+        -96
+      ],
+      "id": "8cad7ff4-b5e1-4700-839f-dda4260de582",
+      "name": "Create a row",
+      "credentials": {
+        "supabaseApi": {
+          "id": "REPLACE_ME",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "tableId": "usage_log",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "user_name",
+              "fieldValue": "account_demo"
+            },
+            {
+              "fieldId": "request_type",
+              "fieldValue": "quotation"
+            },
+            {
+              "fieldId": "question",
+              "fieldValue": "={{ $('Webhook').item.json.body.client }}"
+            },
+            {
+              "fieldId": "approved",
+              "fieldValue": "false"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        672,
+        96
+      ],
+      "id": "3de7c98a-a610-4474-aec3-3b91efff7ba2",
+      "name": "Create a row2",
+      "credentials": {
+        "supabaseApi": {
+          "id": "REPLACE_ME",
+          "name": "Supabase account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Send message and wait for response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Create a document",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a document": {
+      "main": [
+        [
+          {
+            "node": "Update a document",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update a document": {
+      "main": [
+        [
+          {
+            "node": "Send approved message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send message and wait for response": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send approved message": {
+      "main": [
+        [
+          {
+            "node": "Create a row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a text message": {
+      "main": [
+        [
+          {
+            "node": "Create a row2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": []
+}

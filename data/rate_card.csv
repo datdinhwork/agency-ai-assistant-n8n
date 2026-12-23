@@ -1,0 +1,33 @@
+﻿item_code,category,item,unit,unit_price_vnd,note
+VEN-01,Địa điểm,Thuê sảnh khách sạn 4 sao (sức chứa 200 khách),buổi (4 giờ),45000000,"Đã gồm bàn ghế tròn, khăn trải bàn"
+VEN-02,Địa điểm,Thuê sảnh khách sạn 5 sao (sức chứa 500 khách),buổi (4 giờ),120000000,"Đã gồm bàn ghế, chưa gồm sân khấu"
+VEN-03,Địa điểm,Thuê mặt bằng TTTM cho roadshow/activation,ngày,18000000,"Giá tham khảo, tuỳ vị trí"
+STG-01,Sân khấu,"Sân khấu 6m x 4m, cao 0.6m, thảm",bộ,15000000,
+STG-02,Sân khấu,"Sân khấu 12m x 6m, cao 1m, thảm + bậc",bộ,38000000,
+STG-03,Sân khấu,Backdrop in bạt hiflex khung sắt 6m x 3m,bộ,6500000,Gồm thiết kế 1 lần sửa
+STG-04,Sân khấu,Photobooth 3m x 2.4m,bộ,4500000,
+LED-01,Màn hình,Màn hình LED P3.9 trong nhà,m²/ngày,650000,Tối thiểu 12 m²
+LED-02,Màn hình,Máy chiếu 7000 lumen + màn chiếu 200 inch,bộ/ngày,5500000,
+SND-01,Âm thanh,Âm thanh hội nghị (dưới 200 khách),gói/ngày,12000000,"2 loa full, 4 micro không dây, 1 kỹ thuật"
+SND-02,Âm thanh,Âm thanh biểu diễn (200–500 khách),gói/ngày,28000000,"Line array, 6 micro, 2 kỹ thuật"
+LGT-01,Ánh sáng,Ánh sáng cơ bản (8 đèn par LED),gói/ngày,6000000,
+LGT-02,Ánh sáng,"Ánh sáng biểu diễn (moving head, khói)",gói/ngày,22000000,
+TAL-01,Nhân sự,MC song ngữ Việt–Anh,buổi,12000000,
+TAL-02,Nhân sự,MC tiếng Việt,buổi,6000000,
+TAL-03,Nhân sự,PG/PB (người mẫu tiếp tân),người/ca 4 giờ,800000,
+TAL-04,Nhân sự,Nhóm nhảy mở màn (6 người),tiết mục,9000000,
+TAL-05,Nhân sự,Ca sĩ hạng B,tiết mục 2 bài,25000000,Chưa gồm chi phí đi lại
+STF-01,Nhân sự,Nhân viên điều phối sự kiện,người/ngày,1200000,
+STF-02,Nhân sự,Bảo vệ sự kiện,người/ca 8 giờ,700000,
+PRT-01,In ấn,Standee cuốn 80cm x 200cm,cái,450000,
+PRT-02,In ấn,"Thư mời in 2 mặt, giấy couche 300",cái,12000,Tối thiểu 200 cái
+PRT-03,In ấn,Thẻ đeo khách mời (in tên),cái,15000,
+MED-01,Truyền thông,Chụp ảnh sự kiện (1 thợ),buổi,4000000,Giao ảnh trong 48 giờ
+MED-02,Truyền thông,Quay phim + dựng clip highlight 2 phút,gói,15000000,Giao clip trong 5 ngày
+MED-03,Truyền thông,Livestream Facebook 2 máy quay,gói,18000000,
+FNB-01,Ăn uống,Tiệc buffet trưa/tối,khách,650000,"Khách sạn 4 sao, chưa gồm đồ uống"
+FNB-02,Ăn uống,Tea-break,khách,120000,
+FNB-03,Ăn uống,"Đồ uống (bia, nước ngọt) trọn gói",khách,150000,
+REG-01,Check-in,Hệ thống check-in QR + 2 máy tính bảng,gói,7000000,Gồm phần mềm và 1 kỹ thuật
+GFT-01,Quà tặng,Quà tặng khách mời (túi vải in logo),cái,85000,Tối thiểu 100 cái
+LOG-01,Vận chuyển,Xe tải 2.5 tấn vận chuyển thiết bị nội thành,chuyến,2500000,
